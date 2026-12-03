@@ -1,0 +1,232 @@
+% Multi-page symbol cross-reference for the TEJ Electronics Quick Reference.
+% Electrotechnical symbols use IEC 60617 terminology. ISO 2575 applies to
+% road-vehicle controls, indicators, and tell-tales, not circuit diagrams.
+
+\begingroup
+\fontsize{8.6pt}{9.8pt}\selectfont
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.22}
+
+\newcommand{\SymPic}[1]{%
+  \begin{tikzpicture}[baseline=-0.55ex,scale=0.76,line width=0.85pt,line cap=round,line join=round]
+    #1
+  \end{tikzpicture}%
+}
+\newcommand{\SymCkt}[1]{%
+  \begin{circuitikz}[baseline=-0.55ex,scale=0.67,transform shape]
+    \ctikzset{bipoles/length=0.92cm}
+    #1
+  \end{circuitikz}%
+}
+\newcommand{\TinySame}{{\fontsize{6.8pt}{7.2pt}\selectfont same basic form}}
+\newcommand{\NotTypical}{{\fontsize{7pt}{7.4pt}\selectfont not normally used}}
+
+\newcommand{\WireSym}{\SymPic{\draw (-0.72,0)--(0.72,0);}}
+\newcommand{\JunctionSym}{\SymPic{\draw (-0.72,0)--(0.72,0);\draw (0,-0.45)--(0,0.45);\fill (0,0) circle (2pt);}}
+\newcommand{\BridgeSym}{\SymPic{\draw (-0.72,0)--(-0.22,0) arc[start angle=180,end angle=0,radius=0.22]--(0.72,0);\draw (0,-0.46)--(0,0.46);}}
+\newcommand{\CrossSym}{\SymPic{\draw (-0.72,0)--(0.72,0);\draw (0,-0.46)--(0,0.46);}}
+\newcommand{\EarthSym}{\SymPic{\draw (0,0.48)--(0,0);\draw (-0.34,0)--(0.34,0);\draw (-0.23,-0.13)--(0.23,-0.13);\draw (-0.12,-0.26)--(0.12,-0.26);}}
+\newcommand{\ChassisSym}{\SymPic{\draw (0,0.48)--(0,0);\draw (-0.38,0)--(0.38,0);\draw (-0.24,0)--(-0.39,-0.25);\draw (0,0)--(-0.15,-0.25);\draw (0.24,0)--(0.09,-0.25);}}
+\newcommand{\CommonSym}{\SymPic{\draw (0,0.45)--(0,0)--(-0.28,-0.34)--(0.28,-0.34)--cycle;}}
+\newcommand{\CellSym}{\SymPic{\draw (-0.72,0)--(-0.16,0) (0.16,0)--(0.72,0);\draw (-0.16,-0.34)--(-0.16,0.34);\draw (0.16,-0.20)--(0.16,0.20);\node[font=\tiny] at (-0.16,0.50) {$+$};\node[font=\tiny] at (0.16,0.42) {$-$};}}
+\newcommand{\DCSupplySym}{\SymPic{\draw (-0.72,0)--(-0.36,0) (0.36,0)--(0.72,0);\draw (0,0) circle (0.36);\node[font=\sffamily\bfseries\tiny] at (0,0) {DC};}}
+
+\newcommand{\CourseVariableR}{\SymPic{\draw (-0.78,0)--(-0.55,0)--(-0.40,0.20)--(-0.24,-0.20)--(-0.08,0.20)--(0.08,-0.20)--(0.24,0.20)--(0.40,-0.20)--(0.55,0)--(0.78,0);\draw[->] (-0.35,0.53)--(0.20,0.08);}}
+\newcommand{\IECVariableR}{\SymPic{\draw (-0.78,0)--(-0.48,0) (0.48,0)--(0.78,0);\draw (-0.48,-0.22) rectangle (0.48,0.22);\draw[->] (-0.35,0.53)--(0.20,0.08);}}
+\newcommand{\CoursePot}{\SymPic{\draw (-0.78,0)--(-0.55,0)--(-0.40,0.20)--(-0.24,-0.20)--(-0.08,0.20)--(0.08,-0.20)--(0.24,0.20)--(0.40,-0.20)--(0.55,0)--(0.78,0);\draw[->] (0,0.58)--(0,0.10);}}
+\newcommand{\IECPot}{\SymPic{\draw (-0.78,0)--(-0.48,0) (0.48,0)--(0.78,0);\draw (-0.48,-0.22) rectangle (0.48,0.22);\draw[->] (0,0.58)--(0,0.10);}}
+\newcommand{\IECFuse}{\SymCkt{\draw (0,0) to[fuse] (1.45,0);}}
+\newcommand{\OpenSwitch}{\SymPic{\draw (-0.75,0)--(-0.32,0) (0.32,0)--(0.75,0);\fill (-0.32,0) circle (1.7pt);\fill (0.32,0) circle (1.7pt);\draw (-0.32,0)--(0.22,0.31);}}
+\newcommand{\ClosedSwitch}{\SymPic{\draw (-0.75,0)--(-0.32,0) (0.32,0)--(0.75,0);\fill (-0.32,0) circle (1.7pt);\fill (0.32,0) circle (1.7pt);\draw (-0.32,0)--(0.32,0);}}
+\newcommand{\NOButton}{\SymPic{\draw (-0.75,0)--(-0.24,0) (0.24,0)--(0.75,0);\draw (-0.24,0.13)--(0.24,0.13);\draw (0,0.13)--(0,0.48);\draw (-0.20,0.48)--(0.20,0.48);}}
+\newcommand{\NCButton}{\SymPic{\draw (-0.75,0)--(-0.24,0)--(0.24,0)--(0.75,0);\draw (-0.24,0.13)--(0.24,0.13);\draw (0,0.13)--(0,0.48);\draw (-0.20,0.48)--(0.20,0.48);}}
+\newcommand{\SPDTSwitch}{\SymPic{\draw (-0.72,-0.28)--(0,-0.28);\fill (0,-0.28) circle (1.7pt);\fill (0.55,0.25) circle (1.7pt);\fill (0.55,-0.25) circle (1.7pt);\draw (0,-0.28)--(0.43,0.20);}}
+\newcommand{\AutoSPDTSwitch}{\SymPic{\draw (-0.72,-0.28)--(0,-0.28);\fill (0,-0.28) circle (1.7pt);\fill (0.55,0.25) circle (1.7pt);\fill (0.55,-0.25) circle (1.7pt);\draw (0,-0.28)--(0.43,0.20);\node[font=\tiny,below] at (0,-0.32) {30};\node[font=\tiny,above] at (0.55,0.27) {87a};\node[font=\tiny,below] at (0.55,-0.29) {87};}}
+\newcommand{\NOContact}{\OpenSwitch}
+\newcommand{\NCContact}{\ClosedSwitch}
+\newcommand{\AutoNOContact}{\SymPic{\draw (-0.75,0)--(-0.32,0) (0.32,0)--(0.75,0);\fill (-0.32,0) circle (1.7pt);\fill (0.32,0) circle (1.7pt);\draw (-0.32,0)--(0.22,0.31);\node[font=\tiny,below] at (-0.32,-0.08) {30};\node[font=\tiny,below] at (0.32,-0.08) {87};}}
+\newcommand{\AutoNCContact}{\SymPic{\draw (-0.75,0)--(-0.32,0) (0.32,0)--(0.75,0);\fill (-0.32,0) circle (1.7pt);\fill (0.32,0) circle (1.7pt);\draw (-0.32,0)--(0.32,0);\node[font=\tiny,below] at (-0.32,-0.08) {30};\node[font=\tiny,below] at (0.32,-0.08) {87a};}}
+\newcommand{\DiodeSym}{\SymCkt{\draw (0,0) to[D] (1.35,0);}}
+\newcommand{\LEDSym}{\SymCkt{\draw (0,0) to[led] (1.35,0);}}
+\newcommand{\NPNSym}{\SymCkt{\draw (0,0) node[npn]{};}}
+\newcommand{\PNPSym}{\SymCkt{\draw (0,0) node[pnp]{};}}
+\newcommand{\NMOSSym}{\SymCkt{\draw (0,0) node[nmos]{};}}
+
+\newcommand{\SymbolPageTitle}[2]{%
+  \begin{center}
+  {\Large\bfseries\color{TEJNavy} #1}\\[1pt]
+  {\normalsize #2}
+  \end{center}
+}
+\newcommand{\SymbolTableHeader}{%
+  \toprule
+  \rowcolor{TEJNavy}
+  \color{white}Component & \color{white}Course drawing & \color{white}International IEC & \color{white}Automotive SAE / DIN & \color{white}How to read it\\
+  \midrule
+}
+
+\SymbolPageTitle{Schematic Symbol Cross-Reference}{Use the course drawing unless a service manual specifies another symbol family}
+
+\begin{tejnote}[Which standard is which?]
+\textbf{IEC 60617} is the international electrotechnical symbol library. \textbf{SAE J2221} covers symbols used in road-vehicle electrical circuit diagrams. \textbf{DIN 72552} supplies automotive terminal codes such as 30, 85, 86, 87, and 87a. \textbf{ISO 2575} covers vehicle controls, indicators, and tell-tales, not circuit-diagram symbols. \textbf{ISO 14617} excludes electrotechnical objects and directs users to IEC 60617.
+\end{tejnote}
+
+\section*{Conductors, connections, and reference points}
+\rowcolors{2}{white}{TEJMist!45}
+\begin{tabularx}{\textwidth}{>{\bfseries\raggedright\arraybackslash}p{0.14\textwidth} >{\centering\arraybackslash}p{0.16\textwidth} >{\centering\arraybackslash}p{0.16\textwidth} >{\centering\arraybackslash}p{0.16\textwidth} Y}
+\SymbolTableHeader
+Wire & \WireSym & \WireSym & \WireSym & One conductor between two nodes. A line shows an electrical path, not the physical route of a harness.\\
+Joined conductors & \JunctionSym & \JunctionSym & \JunctionSym & The filled dot means the conductors are electrically connected.\\
+Crossing, not joined & \BridgeSym & \CrossSym & \CrossSym & The course uses a bridge so the separation is unmistakable. IEC and many service manuals use a crossing with no junction dot.\\
+Earth / protective ground & \EarthSym & \EarthSym & \NotTypical & Connection to protective earth. A vehicle chassis is not automatically earth ground.\\
+Chassis / frame ground & \ChassisSym & \ChassisSym & \ChassisSym & Connection to a conductive frame or vehicle body. Check the ground path under load.\\
+Circuit common / reference & \CommonSym & \CommonSym & \CommonSym & Chosen 0 V reference or signal return. It is not automatically protective earth.\\
+\bottomrule
+\end{tabularx}
+
+\section*{Sources}
+\rowcolors{2}{white}{TEJMist!45}
+\begin{tabularx}{\textwidth}{>{\bfseries\raggedright\arraybackslash}p{0.14\textwidth} >{\centering\arraybackslash}p{0.16\textwidth} >{\centering\arraybackslash}p{0.16\textwidth} >{\centering\arraybackslash}p{0.16\textwidth} Y}
+\SymbolTableHeader
+Single cell & \CellSym & \CellSym & \CellSym & One electrochemical cell. The longer plate is positive.\\
+Battery & \TCBattery & \TCBattery & \begin{tabular}{c}\TCBattery\\[-2pt]{\tiny B+ / 30 and chassis return}\end{tabular} & Two or more cells, or a vehicle battery. Verify polarity and rated voltage.\\
+DC supply & \DCSupplySym & \DCSupplySym & \DCSupplySym & A regulated or bench DC source. Label the voltage and current limit.\\
+\bottomrule
+\end{tabularx}
+
+\clearpage
+\thispagestyle{fancy}
+\SymbolPageTitle{Passive Components and Protection}{Compare the symbol family, then read the value and rating beside the symbol}
+
+\rowcolors{2}{white}{TEJMist!45}
+\begin{tabularx}{\textwidth}{>{\bfseries\raggedright\arraybackslash}p{0.14\textwidth} >{\centering\arraybackslash}p{0.16\textwidth} >{\centering\arraybackslash}p{0.16\textwidth} >{\centering\arraybackslash}p{0.16\textwidth} Y}
+\SymbolTableHeader
+Fixed resistor & \TCANSIResistor & \TCIECResistor & \TCIECResistor & Limits current or divides voltage. Automotive service information may use either resistor style.\\
+Variable resistor & \CourseVariableR & \IECVariableR & \IECVariableR & Two-terminal adjustable resistance. The arrow marks the moving contact.\\
+Potentiometer & \CoursePot & \IECPot & \IECPot & Three-terminal voltage divider. The arrow is the wiper. Identify the wiper from the datasheet or meter.\\
+Non-polar capacitor & \TCNonPolarCapacitor & \TCNonPolarCapacitor & \TCNonPolarCapacitor & Stores charge and has no marked polarity. Value is in farads.\\
+Polarized capacitor & \TCANSIPolarCapacitor & \TCPolarCapacitor & \TCANSIPolarCapacitor & The polarity mark matters. Reverse connection can damage an electrolytic capacitor.\\
+Inductor / coil & \TCANSIInductor & \TCANSIInductor & \TCANSIInductor & The same basic coil form is used here. Current interruption can create a voltage spike.\\
+Fuse & \TCSymbol{tc-fuse} & \IECFuse & \TCSymbol{tc-fuse} & Opens during overcurrent. The current and voltage rating must match the circuit.\\
+\bottomrule
+\end{tabularx}
+
+\begin{tejnote}[Labels still control]
+The component designator and value are part of the drawing: $R_1=1.0\ \mathrm{k}\Omega$, $C_1=100\ \mu\mathrm{F}$, $L_1=10\ \mathrm{mH}$, and $F_1=2\ \mathrm{A}$. A symbol shows function; the label and datasheet specify the actual part.
+\end{tejnote}
+
+\section*{Capacitor timing}
+\begin{center}
+\begin{tabularx}{0.94\textwidth}{>{\bfseries}l c Y}
+\toprule
+\rowcolor{TEJMist}Quantity & Relationship & Meaning\\
+\midrule
+Charge & $Q=CV$ & Stored charge increases with capacitance and voltage.\\
+Time constant & $\tau=RC$ & After one $\tau$, charging reaches about 63\%; discharging leaves about 37\%.\\
+Stored energy & $E_C=CV^2/2$ & Energy rises with the square of voltage.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\clearpage
+\thispagestyle{fancy}
+\SymbolPageTitle{Switches and Relay Contacts}{The drawing shows the normal, unpowered, unpressed state unless the diagram says otherwise}
+
+\rowcolors{2}{white}{TEJMist!45}
+\begin{tabularx}{\textwidth}{>{\bfseries\raggedright\arraybackslash}p{0.14\textwidth} >{\centering\arraybackslash}p{0.16\textwidth} >{\centering\arraybackslash}p{0.16\textwidth} >{\centering\arraybackslash}p{0.16\textwidth} Y}
+\SymbolTableHeader
+SPST switch, open & \OpenSwitch & \OpenSwitch & \OpenSwitch & The path is open. Current cannot pass through the contact.\\
+SPST switch, closed & \ClosedSwitch & \ClosedSwitch & \ClosedSwitch & The path is closed. Current can pass through the contact.\\
+Pushbutton, NO & \NOButton & \NOButton & \NOButton & Normally open. Pressing the button closes the contact.\\
+Pushbutton, NC & \NCButton & \NCButton & \NCButton & Normally closed. Pressing the button opens the contact.\\
+SPDT changeover & \SPDTSwitch & \SPDTSwitch & \AutoSPDTSwitch & One common terminal changes between two contacts. Automotive labels identify contact function.\\
+Relay coil & \TCSymbol{tc-relay-coil} & \TCIECRelayCoil & \TCIECRelayCoil & Energizing the coil moves a separate contact. Automotive coil terminals are 85 and 86.\\
+Relay NO contact & \NOContact & \NOContact & \AutoNOContact & Normally open. Terminal 30 connects to 87 when the coil is energized.\\
+Relay NC contact & \NCContact & \NCContact & \AutoNCContact & Normally closed. Terminal 30 connects to 87a while the coil is released.\\
+Relay SPDT contact & \TCSymbol{tc-relay-spdt} & \TCSymbol{tc-relay-spdt} & \TCSymbol{tc-relay-spdt} & Changeover contact: 30 is common, 87 is NO, and 87a is NC.\\
+\bottomrule
+\end{tabularx}
+
+\begin{tejnote}[Relay rule]
+The coil and contact are two electrically separate circuits linked mechanically. Always check the case diagram. Terminal numbers identify function, not the physical position of a pin.
+\end{tejnote}
+
+\section*{DIN 72552 relay terminal codes}
+\begin{center}
+\begin{tabularx}{0.94\textwidth}{>{\bfseries}c l Y}
+\toprule
+\rowcolor{TEJMist}Terminal & Function & What it means\\
+\midrule
+85, 86 & coil & Apply the rated coil voltage through a protected control circuit.\\
+30 & common & Moving contact on the load side. Often connected to fused battery positive.\\
+87 & normally open & Connects to 30 when the coil is energized.\\
+87a & normally closed & Connects to 30 while the coil is released.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\clearpage
+\thispagestyle{fancy}
+\SymbolPageTitle{Loads and Semiconductor Devices}{Keep every load within the source, switch, driver, wire, and fuse ratings}
+
+\rowcolors{2}{white}{TEJMist!45}
+\begin{tabularx}{\textwidth}{>{\bfseries\raggedright\arraybackslash}p{0.14\textwidth} >{\centering\arraybackslash}p{0.16\textwidth} >{\centering\arraybackslash}p{0.16\textwidth} >{\centering\arraybackslash}p{0.16\textwidth} Y}
+\SymbolTableHeader
+Lamp / indicator & \TCSymbol{tc-lamp} & \TCSymbol{tc-lamp} & \TCSymbol{tc-lamp} & A visible load. The crossed filament form is common in all three drawing families.\\
+DC motor & \TCSymbol{tc-motor} & \TCSymbol{tc-motor} & \TCSymbol{tc-motor} & Electromechanical load. Starting current can be much higher than running current.\\
+Horn & \TCSymbol{tc-horn} & \TCSymbol{tc-horn} & \TCSymbol{tc-horn} & High-current sound load. Use a fused relay circuit for a real vehicle horn.\\
+Active buzzer & \TCSymbol{tc-buzzer} & \TCSymbol{tc-buzzer} & \TCSymbol{tc-buzzer} & Low-current sound load used for the first classroom timing circuit. Check polarity and voltage.\\
+Rectifier diode & \DiodeSym & \DiodeSym & \DiodeSym & Current passes mainly from anode to cathode. The physical stripe marks the cathode.\\
+LED & \LEDSym & \LEDSym & \LEDSym & Light-emitting diode. The outward arrows mean emitted light. Use a current-limiting resistor.\\
+NPN transistor & \NPNSym & \NPNSym & \NPNSym & Electronic switch or amplifier. The emitter arrow points out. Verify the pinout.\\
+PNP transistor & \PNPSym & \PNPSym & \PNPSym & Electronic switch or amplifier. The emitter arrow points in. Verify the pinout.\\
+N-channel MOSFET & \NMOSSym & \NMOSSym & \NMOSSym & Voltage-controlled electronic switch. Verify gate, drain, source, and maximum ratings.\\
+\bottomrule
+\end{tabularx}
+
+\begin{tejnote}[Automotive driver path]
+A 3.3 V or 5 V controller output must not power a horn, motor, or relay coil directly. Use a correctly rated transistor or MOSFET driver, a flyback diode for an unsuppressed coil, a common reference where required, and a fuse on the load supply.
+\end{tejnote}
+
+\clearpage
+\thispagestyle{fancy}
+\SymbolPageTitle{Meters, Measurement, and Drawing Rules}{Choose the meter connection before energizing the circuit}
+
+\rowcolors{2}{white}{TEJMist!45}
+\begin{tabularx}{\textwidth}{>{\bfseries\raggedright\arraybackslash}p{0.14\textwidth} >{\centering\arraybackslash}p{0.16\textwidth} >{\centering\arraybackslash}p{0.16\textwidth} >{\centering\arraybackslash}p{0.16\textwidth} Y}
+\SymbolTableHeader
+Ammeter & \TCSymbol{tc-meter-a} & \TCSymbol{tc-meter-a} & \TCSymbol{tc-meter-a} & Connect in series. Begin on a safe current range. Never place current mode directly across a source.\\
+Voltmeter & \TCSymbol{tc-meter-v} & \TCSymbol{tc-meter-v} & \TCSymbol{tc-meter-v} & Connect in parallel between two nodes. State the reference node and polarity.\\
+Ohmmeter & \TCSymbol{tc-meter-ohm} & \TCSymbol{tc-meter-ohm} & \TCSymbol{tc-meter-ohm} & Use only with power removed and capacitors discharged. Isolate a lead if parallel paths affect the result.\\
+\bottomrule
+\end{tabularx}
+
+\section*{Safe measurement sequence}
+\begin{enumerate}
+\item Power removed: identify the exact component, rating, terminals, and case diagram.
+\item Power removed: inspect the wiring and check continuity where appropriate.
+\item Set the meter function, lead sockets, and range before connecting it.
+\item Energize from a fused, current-limited source. Test with a lamp or small load before a horn or motor.
+\item Measure voltage in parallel. Measure current in series only when it is necessary.
+\item Remove power before changing resistance mode, capacitance mode, or circuit wiring.
+\end{enumerate}
+
+\section*{Drawing conventions used in this course}
+\begin{enumerate}
+\item Put the positive supply rail above the 0 V or return rail when practical.
+\item Draw conventional current from positive through the load toward the return.
+\item Use square corners, visible junction dots, and the bridge symbol for an unconnected crossing.
+\item Label every component and value: $R_1$, $C_1$, $D_1$, $Q_1$, $K_1$, $F_1$, and the source voltage.
+\item Keep labels clear of wires. A schematic shows electrical connections, not physical component placement.
+\item For automotive work, keep DIN terminal numbers and verify the real case diagram before wiring.
+\end{enumerate}
+
+\begin{tejnote}[Build progression]
+LED + resistor $\rightarrow$ switch $\rightarrow$ capacitor timing $\rightarrow$ active buzzer $\rightarrow$ 555 timer $\rightarrow$ transistor or MOSFET relay driver $\rightarrow$ fused lamp. A real horn is a teacher-supervised final load.
+\end{tejnote}
+
+\begin{tejnote}[Standards and source map]
+\textbf{Course drawings:} simplified, unambiguous forms selected for student work. \textbf{IEC 60617:} international electrotechnical diagram symbols. \textbf{SAE J2221:} road-vehicle electrical circuit-diagram symbols. \textbf{DIN 72552:} automotive terminal designations. \textbf{ISO 2575:} vehicle controls, indicators, and tell-tales. \textbf{ISO 14617:} industrial diagram symbols, but not electrotechnical objects. Official references: \href{https://webstore.iec.ch/en/publication/2723}{IEC 60617}, \href{https://saemobilus.sae.org/standards/j2221_201905-standardized-symbols-electrical-circuit-diagrams}{SAE J2221}, \href{https://www.din.de/en/68242/wdc-grem:din21:228056679!search-grem-details?masking=true}{DIN 72552}, and \href{https://www.iso.org/standard/68473.html}{ISO 2575}.
+\end{tejnote}
+
+\endgroup
