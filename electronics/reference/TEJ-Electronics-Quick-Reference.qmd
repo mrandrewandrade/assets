@@ -19,11 +19,12 @@ lang: en-CA
 ```{=latex}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{1pt}
-\renewcommand{\arraystretch}{1.10}
+\fontsize{10pt}{11.2pt}\selectfont
+\renewcommand{\arraystretch}{1.02}
 \RedeclareSectionCommand[beforeskip=5pt,afterskip=2pt]{section}
 \begin{center}
 {\Large\bfseries\color{TEJNavy} TEJ Electronics Quick Reference}\\[1pt]
-{\normalsize Units, notation, GUESS, formulas, series circuits, and parallel circuits}
+{\normalsize Units, formulas, circuit rules, matrices, measurement, and schematic symbols}
 \end{center}
 
 \section*{Quantities, letters, and units}
@@ -39,6 +40,7 @@ Resistance & $R$ & ohm & $\Omega$ & Opposition to current.\\
 Power & $P$ & watt & W & Rate of energy transfer.\\
 Energy & $E$ & joule & J & Work supplied or used.\\
 Charge & $Q$ & coulomb & C & Amount of electric charge.\\
+Capacitance & $C$ & farad & F & Charge stored per volt.\\
 Time & $t$ & second & s & Duration of an event.\\
 \bottomrule
 \end{tabularx}
@@ -89,6 +91,8 @@ $2\,200\,000\ \mathrm{Hz}$ & $2.2\times10^6\ \mathrm{Hz}$ & $2.2\ \mathrm{MHz}$ 
 \end{tabularx}
 \end{center}
 \textbf{Capital letters matter:} $M$ means mega, but $m$ means milli. The calculator may display \texttt{E} instead of $\times10^n$.
+
+\textbf{Core equations:} $V=IR$; $P=VI=I^2R=V^2/R$; $E=Pt$; $Q=CV$; $\tau=RC$; $E_C=CV^2/2$. Convert prefixes first and round once.
 
 \section*{GUESS method}
 \begin{center}
@@ -177,6 +181,8 @@ Power & $P_T=P_1+P_2+\cdots$\\
 \end{tabularx}
 
 \textbf{Check:} $R_T<$ every branch resistance.
+
+\textbf{Branch current:} $\displaystyle I_k=\frac{V_T}{R_k}$.
 \end{minipage}\hfill
 \begin{minipage}[t]{0.49\textwidth}
 \section*{Series circuits: one path}
@@ -196,9 +202,267 @@ Power & $P_T=P_1+P_2+\cdots$\\
 \end{tabularx}
 
 \textbf{Check:} the voltage drops add to the source voltage.
+
+\textbf{Voltage divider:} $\displaystyle V_k=V_T\frac{R_k}{R_T}$.
 \end{minipage}
 
 \begin{tejnote}[Standard 5\% resistor values]
 E24 values in each decade: \textbf{10, 11, 12, 13, 15, 16, 18, 20, 22, 24, 27, 30, 33, 36, 39, 43, 47, 51, 56, 62, 68, 75, 82, 91}. Multiply by a power of ten, for example $47\ \Omega$, $470\ \Omega$, $4.7\ \mathrm{k}\Omega$, or $47\ \mathrm{k}\Omega$.
+\end{tejnote}
+
+\textbf{Measurement reminder:} ammeter in series; voltmeter in parallel; resistance or capacitance only with power removed and capacitors discharged. Never place current mode across a source.
+
+\clearpage
+\thispagestyle{fancy}
+\begin{center}
+{\Large\bfseries\color{TEJNavy} KCL, KVL, and a Two-Loop Matrix}\\[1pt]
+{\normalsize Start with current directions, write signed loop equations, then collect coefficients}
+\end{center}
+
+\begin{center}
+\fontsize{8.8pt}{10pt}\selectfont
+\begin{tabularx}{\textwidth}{Y Y Y}
+\toprule
+\rowcolor{TEJMist}\textbf{KCL at a node} & \textbf{KVL around a closed loop} & \textbf{Sign convention}\\
+\begin{tikzpicture}[baseline=-0.5ex,scale=0.64]
+  \fill (0,0) circle (2pt);
+  \draw[->] (-1.0,0)--(-0.08,0) node[midway,above] {$I_1$};
+  \draw[->] (0,0.8)--(0,0.08) node[midway,right] {$I_2$};
+  \draw[->] (0.08,0)--(1.0,0) node[midway,above] {$I_3$};
+\end{tikzpicture}
+\quad $\sum I=0$; $I_1+I_2-I_3=0$. Total entering equals total leaving.
+&
+$\sum \Delta V=0$. Source rises equal component drops. Pick one loop direction and keep it consistent.
+&
+1. Source $-\rightarrow+$: rise. 2. Source $+\rightarrow-$: drop. 3. Resistor with assumed current: $IR$ drop. 4. Resistor against assumed current: $IR$ rise.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\textbf{System sequence:} Define Variables $\rightarrow$ Write Equations $\rightarrow$ Standard Form or Matrix $\rightarrow$ Solve $\rightarrow$ Verify.
+
+\begin{center}
+\begin{circuitikz}[american currents,american voltages,scale=0.90,transform shape]
+  \draw (0,0) to[battery1] (0,3)
+        to[R,l={$R_1=3\,\mathrm{k}\Omega$}] (3.4,3)
+        to[R,l={$R_2=5\,\mathrm{k}\Omega$}] (6.8,3)
+        to[battery1] (6.8,0)
+        -- (0,0);
+  \draw (3.4,3) to[R,l_={$R_3=2\,\mathrm{k}\Omega$},i>^={$I_3$}] (3.4,0);
+  \node[font=\sffamily\small,align=right] at (-0.65,1.5) {$V_{S1}$\\$10\,\mathrm{V}$};
+  \node[font=\sffamily\small,align=left] at (7.45,1.5) {$V_{S2}$\\$6\,\mathrm{V}$};
+  \draw[->,very thick,TEJBlue] (1.0,1.1) arc[start angle=220,end angle=-40,radius=0.75];
+  \node[TEJBlue,font=\bfseries] at (1.7,1.50) {$I_1$};
+  \draw[->,very thick,TEJBlue] (4.4,1.1) arc[start angle=220,end angle=-40,radius=0.75];
+  \node[TEJBlue,font=\bfseries] at (5.1,1.50) {$I_2$};
+  \node[font=\sffamily\scriptsize,align=center] at (3.4,-0.55) {Clockwise mesh currents are assumptions.\\A negative answer means the actual direction is opposite.};
+\end{circuitikz}
+\end{center}
+
+\begin{minipage}[t]{0.49\textwidth}
+\section*{1. Write KVL for each loop}
+\textbf{Left loop}
+\[
+10-3I_1-2(I_1-I_2)=0
+\]
+\[
+5I_1-2I_2=10
+\]
+
+\textbf{Right loop}
+\[
+6-5I_2-2(I_2-I_1)=0
+\]
+\[
+-2I_1+7I_2=6
+\]
+
+\textbf{Shared branch}
+\[
+I_3=I_1-I_2
+\]
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\section*{2. Put the coefficients in $A\mathbf{x}=\mathbf{b}$}
+\[
+\begin{bmatrix}R_1+R_3&-R_3\\-R_3&R_2+R_3\end{bmatrix}
+\begin{bmatrix}I_1\\I_2\end{bmatrix}
+=
+\begin{bmatrix}V_1\\V_2\end{bmatrix}
+\]
+\[
+\underbrace{\begin{bmatrix}5&-2\\-2&7\end{bmatrix}}_{A}
+\underbrace{\begin{bmatrix}I_1\\I_2\end{bmatrix}}_{\mathbf{x}}
+=
+\underbrace{\begin{bmatrix}10\\6\end{bmatrix}}_{\mathbf{b}}
+\]
+
+\section*{3. Solve and check}
+\[
+I_1=\frac{82}{31}=2.645\ \mathrm{mA},\qquad
+I_2=\frac{50}{31}=1.613\ \mathrm{mA}
+\]
+\[
+I_3=I_1-I_2=\frac{32}{31}=1.032\ \mathrm{mA}
+\]
+\[
+5(2.645)-2(1.613)\approx10,\qquad
+-2(2.645)+7(1.613)\approx6
+\]
+\[
+A\mathbf{x}-\mathbf{b}\approx
+\begin{bmatrix}0\\0\end{bmatrix}
+\]
+\end{minipage}
+
+\begin{tejnote}[NumPy verification]
+\texttt{A = np.array([[5.0, -2.0], [-2.0, 7.0]])}\quad
+\texttt{b = np.array([10.0, 6.0])}\quad
+\texttt{x = np.linalg.solve(A, b)}\quad
+\texttt{check = A @ x - b}
+\end{tejnote}
+
+\begin{tejnote}[Sign checks that catch mistakes]
+Diagonal entries are total mesh resistance; a shared resistor gives matching negative off-diagonal entries. KCL gives $I_1=I_2+I_3$. A negative result reverses the assumed arrow. Calculated and measured values should agree within reasonable tolerance.
+\end{tejnote}
+
+\clearpage
+\thispagestyle{fancy}
+\begin{center}
+{\Large\bfseries\color{TEJNavy} Schematic Symbols + Automotive Relay}\\[1pt]
+{\normalsize Symbols describe functions; the real part and its datasheet decide the pinout and rating}
+\end{center}
+
+\begingroup
+\fontsize{8.8pt}{10pt}\selectfont
+\renewcommand{\arraystretch}{0.90}
+\begin{minipage}[t]{0.48\textwidth}
+\section*{Foundation symbols}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{>{\bfseries}p{0.25\linewidth} Y}
+\toprule
+\rowcolor{TEJMist}Component & Symbol\\
+\midrule
+Conductors &
+\begin{tikzpicture}[baseline=-0.4ex,scale=0.66]
+\draw (0,0.45)--(1.0,0.45);
+\draw (1.35,0.45)--(2.35,0.45);\draw (1.85,0)--(1.85,0.90);\fill (1.85,0.45) circle (2pt);
+\draw (2.70,0.45)--(3.13,0.45)
+  arc[start angle=180,end angle=0,radius=0.18]
+  --(3.95,0.45);
+\draw (3.31,-0.02)--(3.31,0.92);
+\node[font=\tiny] at (0.5,-0.08) {wire};
+\node[font=\tiny] at (1.85,-0.08) {joined};
+\node[font=\tiny] at (3.31,-0.08) {not joined};
+\end{tikzpicture}
+\\
+Grounds &
+\begin{tikzpicture}[baseline=(current bounding box.center),scale=0.64]
+\draw (0.45,2.90)--(0.45,2.40) node[ground]{};
+\node[font=\scriptsize,anchor=west] at (1.10,2.18) {earth ground};
+\begin{scope}[shift={(0.45,0.75)}]\pic {tc-chassis-ground};\end{scope}
+\node[font=\scriptsize,anchor=west] at (1.10,0.58) {chassis ground};
+\draw (0.45,-0.25)--(0.45,-0.65)--(0.18,-0.98)--(0.72,-0.98)--cycle;
+\node[font=\scriptsize,anchor=west] at (1.10,-0.78) {common / reference};
+\end{tikzpicture}
+\\
+Sources &
+\begin{tikzpicture}[baseline=-0.4ex,scale=0.62]
+\draw (-0.1,0)--(0.30,0) (0.30,-0.30)--(0.30,0.30) (0.55,-0.18)--(0.55,0.18) (0.55,0)--(0.95,0);
+\draw (0.95,0)--(1.25,0) (1.25,-0.30)--(1.25,0.30) (1.50,-0.18)--(1.50,0.18)
+      (1.80,-0.30)--(1.80,0.30) (2.05,-0.18)--(2.05,0.18) (2.05,0)--(2.35,0);
+\draw (3.05,0) circle (0.32);\node[font=\tiny] at (3.05,0) {DC};
+\end{tikzpicture}
+\\
+Resistors &
+\TCANSIResistor\quad\TCIECResistor\quad
+\begin{tikzpicture}[baseline=-0.4ex,scale=0.52]\draw (0,0)--(0.15,0)--(0.30,0.20)--(0.45,-0.20)--(0.60,0.20)--(0.75,-0.20)--(0.90,0.20)--(1.05,0)--(1.20,0);\draw[->] (0.25,0.55)--(0.75,0.15);\end{tikzpicture}
+\\
+Capacitor / inductor &
+\TCNonPolarCapacitor\ \TCPolarCapacitor\quad
+\begin{circuitikz}[baseline=-0.4ex,scale=0.58]\draw (0,0) to[L] (1.2,0);\end{circuitikz}
+\\
+Fuse &
+\TCSymbol{tc-fuse}
+\\
+Switches &
+\begin{tikzpicture}[baseline=-0.4ex,scale=0.52]
+\draw (-0.1,0)--(0.15,0);\fill (0.15,0) circle (2pt);\fill (0.85,0) circle (2pt);\draw (0.15,0)--(0.72,0.30);\draw (0.85,0)--(1.10,0);
+\draw (1.30,0)--(1.55,0);\fill (1.55,0) circle (2pt);\fill (2.25,0) circle (2pt);\draw (1.55,0)--(2.25,0);\draw (2.25,0)--(2.50,0);
+\draw (2.75,0)--(3.0,0) (3.25,0)--(3.50,0);\draw (3.0,0.13)--(3.25,0.13);\draw (3.125,0.13)--(3.125,0.48);
+\draw (3.75,0)--(4.0,0)--(4.25,0)--(4.50,0);\draw (4.0,0.13)--(4.25,0.13);\draw (4.125,0.13)--(4.125,0.48);
+\fill (4.80,0) circle (2pt);\fill (5.45,0.28) circle (2pt);\fill (5.45,-0.28) circle (2pt);\draw (4.80,0)--(5.30,0.23);
+\node[font=\tiny] at (0.50,-0.32) {open};
+\node[font=\tiny] at (1.90,-0.32) {closed};
+\node[font=\tiny] at (3.125,-0.32) {NO};
+\node[font=\tiny] at (4.125,-0.32) {NC};
+\node[font=\tiny] at (5.10,-0.42) {SPDT};
+\end{tikzpicture}
+\\
+Relay &
+\TCSymbol{tc-relay-coil}\quad\TCSymbol{tc-relay-spdt}
+\\
+Loads &
+\TCSymbol{tc-lamp}\ \TCSymbol{tc-motor}\ \TCSymbol{tc-horn}\ \TCSymbol{tc-buzzer}
+\\
+Semiconductors &
+\begin{tabular}{@{}c@{\hspace{7pt}}l@{}}
+\begin{circuitikz}[baseline=-0.4ex,scale=0.54]\draw (0,0) to[D] (1.15,0);\end{circuitikz} & diode\\[2pt]
+\begin{circuitikz}[baseline=-0.4ex,scale=0.54]\draw (0,0) to[led] (1.15,0);\end{circuitikz} & LED\\[2pt]
+\begin{circuitikz}[baseline=-0.4ex,scale=0.55]\draw (0,0) node[npn]{};\end{circuitikz} & NPN transistor\\[2pt]
+\begin{circuitikz}[baseline=-0.4ex,scale=0.55]\draw (0,0) node[pnp]{};\end{circuitikz} & PNP transistor\\[2pt]
+\begin{circuitikz}[baseline=-0.4ex,scale=0.55]\draw (0,0) node[nmos]{};\end{circuitikz} & N-channel MOSFET
+\end{tabular}
+\\
+Meters &
+\TCSymbol{tc-meter-a}\ \TCSymbol{tc-meter-v}\ \TCSymbol{tc-meter-ohm}
+\\
+\bottomrule
+\end{tabularx}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}
+\section*{Relay: two separate circuits}
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+  \pic at (1.2,1.0) {tc-relay-coil};
+  \node[font=\sffamily\bfseries\small] at (0.25,1.0) {85};
+  \node[font=\sffamily\bfseries\small] at (2.15,1.0) {86};
+  \pic at (4.2,1.0) {tc-relay-spdt};
+  \draw[densely dashed,thick] (2.25,1.0)--(3.35,1.0);
+  \node[font=\sffamily\scriptsize,align=center] at (1.2,0.20) {control side\\coil};
+  \node[font=\sffamily\scriptsize,align=center] at (4.2,0.20) {load side\\changeover contact};
+\end{tikzpicture}
+\end{center}
+
+\begin{tabularx}{\linewidth}{>{\bfseries}c l Y}
+\toprule
+\rowcolor{TEJMist}Terminal & Function & What it means\\
+\midrule
+85, 86 & coil & Apply the rated coil voltage through a switch or protected driver.\\
+30 & common & Moving contact on the load side.\\
+87 & normally open & Connects to 30 when the coil is energized.\\
+87a & normally closed & Connects to 30 when the coil is released.\\
+\bottomrule
+\end{tabularx}
+
+\section*{Safe measurement sequence}
+\begin{enumerate}
+\item Power removed: identify the exact part and case diagram.
+\item Power removed: map terminals and check continuity.
+\item Connect a fused, current-limited source and a lamp first.
+\item Measure voltage in parallel. Measure current in series only when required.
+\item Add coil suppression when the relay does not already include it.
+\end{enumerate}
+
+\begin{tejnote}[Build progression]
+LED + resistor $\rightarrow$ switch $\rightarrow$ capacitor timing $\rightarrow$ active buzzer $\rightarrow$ 555 timer $\rightarrow$ transistor or MOSFET relay driver $\rightarrow$ fused lamp. A real horn is a teacher-supervised final load.
+\end{tejnote}
+\begin{tejnote}[Capacitor timing]
+$Q=CV$, $\tau=RC$, and $E_C=CV^2/2$. One time constant is about $63\%$ charged or $37\%$ remaining during discharge.
+\end{tejnote}
+\end{minipage}
+\endgroup
+
+\begin{tejnote}[Standards map]
+\textbf{ANSI/IEEE 315:} normal North American classroom style. \textbf{IEC 60617:} international graphical symbols. \textbf{SAE J2221:} automotive diagram symbols. \textbf{DIN 72552:} terminal designations such as 30, 85, 86, 87, and 87a, not graphical shapes. \textbf{SAE J1292:} automotive wiring practice, not the primary symbol library. ASME is not the applicable schematic-symbol standard.
 \end{tejnote}
 ```

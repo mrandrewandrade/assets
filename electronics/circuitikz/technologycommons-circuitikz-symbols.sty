@@ -1,0 +1,173 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{technologycommons-circuitikz-symbols}[2026/11/22 Technology Commons circuit symbols]
+
+\RequirePackage{circuitikz}
+\RequirePackage{xcolor}
+
+\definecolor{TCNavy}{HTML}{17324D}
+\definecolor{TCBlue}{HTML}{2F6F9F}
+\definecolor{TCLight}{HTML}{EAF2F8}
+\definecolor{TCAmber}{HTML}{C97900}
+
+\tikzset{
+  tc symbol/.style={draw=black,line width=0.85pt,line cap=round,line join=round},
+  tc wire/.style={draw=black,line width=0.85pt,line cap=round},
+  tc label/.style={font=\sffamily\scriptsize,inner sep=1pt},
+  pics/tc-fuse/.style={code={
+    \draw[tc wire] (-0.72,0)--(-0.48,0);
+    \draw[tc symbol] plot[smooth,domain=-180:180,samples=35] ({0.48*\x/180},{0.18*sin(\x)});
+    \draw[tc wire] (0.48,0)--(0.72,0);
+  }},
+  pics/tc-lamp/.style={code={
+    \draw[tc wire] (-0.72,0)--(-0.34,0) (0.34,0)--(0.72,0);
+    \draw[tc symbol] (0,0) circle[radius=0.34];
+    \draw[tc symbol] (-0.22,-0.22)--(0.22,0.22) (-0.22,0.22)--(0.22,-0.22);
+  }},
+  pics/tc-meter-a/.style={code={
+    \draw[tc wire] (-0.72,0)--(-0.34,0) (0.34,0)--(0.72,0);
+    \draw[tc symbol] (0,0) circle[radius=0.34];
+    \node[font=\sffamily\bfseries\scriptsize] at (0,0) {A};
+  }},
+  pics/tc-meter-v/.style={code={
+    \draw[tc wire] (-0.72,0)--(-0.34,0) (0.34,0)--(0.72,0);
+    \draw[tc symbol] (0,0) circle[radius=0.34];
+    \node[font=\sffamily\bfseries\scriptsize] at (0,0) {V};
+  }},
+  pics/tc-meter-ohm/.style={code={
+    \draw[tc wire] (-0.72,0)--(-0.34,0) (0.34,0)--(0.72,0);
+    \draw[tc symbol] (0,0) circle[radius=0.34];
+    \node[font=\sffamily\bfseries\scriptsize] at (0,0) {$\Omega$};
+  }},
+  pics/tc-relay-coil/.style={code={
+    \draw[tc wire] (-0.78,0)--(-0.45,0) (0.45,0)--(0.78,0);
+    \draw[tc symbol] (-0.45,-0.25) rectangle (0.45,0.25);
+    \draw[tc symbol] (-0.33,-0.16)--(0.33,0.16);
+  }},
+  pics/tc-relay-spdt/.style={code={
+    \fill (0,-0.25) circle[radius=1.5pt];
+    \fill (-0.55,0.32) circle[radius=1.5pt];
+    \fill (0.55,0.32) circle[radius=1.5pt];
+    \draw[tc symbol] (0,-0.25)--(-0.38,0.24);
+    \node[tc label,below] at (0,-0.25) {30};
+    \node[tc label,above] at (-0.55,0.32) {87a};
+    \node[tc label,above] at (0.55,0.32) {87};
+  }},
+  pics/tc-horn/.style={code={
+    \draw[tc wire] (-0.78,0)--(-0.42,0) (0.55,0)--(0.78,0);
+    \draw[tc symbol] (-0.42,-0.22) rectangle (0.05,0.22);
+    \draw[tc symbol] (0.05,-0.20)--(0.55,-0.38)--(0.55,0.38)--(0.05,0.20)--cycle;
+  }},
+  pics/tc-buzzer/.style={code={
+    \draw[tc wire] (-0.78,0)--(-0.34,0) (0.34,0)--(0.78,0);
+    \draw[tc symbol] (0,0) circle[radius=0.34];
+    \node[font=\sffamily\bfseries\scriptsize] at (0,0) {BZ};
+  }},
+  pics/tc-motor/.style={code={
+    \draw[tc wire] (-0.72,0)--(-0.34,0) (0.34,0)--(0.72,0);
+    \draw[tc symbol] (0,0) circle[radius=0.34];
+    \node[font=\sffamily\bfseries\scriptsize] at (0,0) {M};
+  }},
+  pics/tc-chassis-ground/.style={code={
+    \draw[tc wire] (0,0.45)--(0,0);
+    \draw[tc symbol] (-0.34,0)--(0.34,0) (-0.24,-0.13)--(0.24,-0.13) (-0.13,-0.26)--(0.13,-0.26);
+  }}
+}
+
+\newcommand{\TCSymbol}[1]{%
+  \begin{tikzpicture}[baseline=-0.55ex,scale=0.78]
+    \pic {#1};
+  \end{tikzpicture}%
+}
+
+\newcommand{\TCANSIResistor}{%
+  \begin{tikzpicture}[baseline=-0.55ex,scale=0.72]
+    \draw[tc wire] (-1.05,0)--(-0.72,0) (0.72,0)--(1.05,0);
+    \draw[tc symbol] (-0.72,0)--(-0.54,0.22)--(-0.36,-0.22)--(-0.18,0.22)--(0,-0.22)--(0.18,0.22)--(0.36,-0.22)--(0.54,0.22)--(0.72,0);
+  \end{tikzpicture}%
+}
+
+\newcommand{\TCIECResistor}{%
+  \begin{tikzpicture}[baseline=-0.55ex,scale=0.72]
+    \draw[tc wire] (-1.05,0)--(-0.58,0) (0.58,0)--(1.05,0);
+    \draw[tc symbol] (-0.58,-0.23) rectangle (0.58,0.23);
+  \end{tikzpicture}%
+}
+
+\newcommand{\TCBattery}{%
+  \begin{tikzpicture}[baseline=-0.55ex,scale=0.72]
+    \draw[tc wire] (-1.05,0)--(-0.52,0) (0.52,0)--(1.05,0);
+    \draw[tc symbol] (-0.52,-0.34)--(-0.52,0.34) (-0.25,-0.20)--(-0.25,0.20) (0.12,-0.34)--(0.12,0.34) (0.39,-0.20)--(0.39,0.20);
+    \node[tc label,above] at (-0.52,0.34) {$+$};
+    \node[tc label,above] at (0.39,0.20) {$-$};
+  \end{tikzpicture}%
+}
+
+\newcommand{\TCSPST}{%
+  \begin{tikzpicture}[baseline=-0.55ex,scale=0.72]
+    \draw[tc wire] (-1.05,0)--(-0.50,0) (0.50,0)--(1.05,0);
+    \fill (-0.50,0) circle[radius=1.7pt]; \fill (0.50,0) circle[radius=1.7pt];
+    \draw[tc symbol] (-0.50,0)--(0.32,0.34);
+  \end{tikzpicture}%
+}
+
+\newcommand{\TCPushbutton}{%
+  \begin{tikzpicture}[baseline=-0.55ex,scale=0.72]
+    \draw[tc wire] (-1.05,0)--(-0.48,0) (0.48,0)--(1.05,0);
+    \draw[tc symbol] (-0.48,0)--(-0.18,0) (0.18,0)--(0.48,0);
+    \draw[tc symbol] (-0.18,0.14)--(0.18,0.14) (0,0.14)--(0,0.48) (-0.22,0.48)--(0.22,0.48);
+  \end{tikzpicture}%
+}
+
+\newcommand{\TCPolarCapacitor}{%
+  \begin{tikzpicture}[baseline=-0.55ex,scale=0.72]
+    \draw[tc wire] (-1.05,0)--(-0.16,0) (0.16,0)--(1.05,0);
+    \draw[tc symbol] (-0.16,-0.38)--(-0.16,0.38) (0.16,-0.38)--(0.16,0.38);
+    \node[tc label,above] at (-0.16,0.38) {$+$};
+  \end{tikzpicture}%
+}
+
+\newcommand{\TCNonPolarCapacitor}{%
+  \begin{tikzpicture}[baseline=-0.55ex,scale=0.72]
+    \draw[tc wire] (-1.05,0)--(-0.16,0) (0.16,0)--(1.05,0);
+    \draw[tc symbol] (-0.16,-0.38)--(-0.16,0.38) (0.16,-0.38)--(0.16,0.38);
+  \end{tikzpicture}%
+}
+
+\newcommand{\TCANSIPolarCapacitor}{%
+  \begin{tikzpicture}[baseline=-0.55ex,scale=0.72]
+    \draw[tc wire] (-1.05,0)--(-0.18,0) (0.24,0)--(1.05,0);
+    \draw[tc symbol] (-0.18,-0.38)--(-0.18,0.38);
+    \draw[tc symbol] (0.24,-0.36) .. controls (0.05,-0.18) and (0.05,0.18) .. (0.24,0.36);
+    \node[tc label,above] at (-0.18,0.38) {$+$};
+  \end{tikzpicture}%
+}
+
+\newcommand{\TCANSIInductor}{%
+  \begin{circuitikz}[baseline=-0.45ex,scale=0.70,transform shape]
+    \ctikzset{inductor=american,bipoles/length=0.90cm}
+    \draw (0,0) to[L] (1.55,0);
+  \end{circuitikz}%
+}
+
+\newcommand{\TCIECInductor}{%
+  \begin{circuitikz}[baseline=-0.45ex,scale=0.70,transform shape]
+    \ctikzset{inductor=european,bipoles/length=0.90cm}
+    \draw (0,0) to[L] (1.55,0);
+  \end{circuitikz}%
+}
+
+\newcommand{\TCANSIRelayCoil}{%
+  \begin{circuitikz}[baseline=-0.45ex,scale=0.64,transform shape]
+    \ctikzset{inductor=american,bipoles/length=0.90cm}
+    \draw (0,0) to[L] node[midway,below=2pt,font=\sffamily\tiny]{85--86} (1.55,0);
+  \end{circuitikz}%
+}
+
+\newcommand{\TCIECRelayCoil}{%
+  \begin{tikzpicture}[baseline=-0.55ex,scale=0.72]
+    \draw[tc wire] (-1.05,0)--(-0.58,0) (0.58,0)--(1.05,0);
+    \draw[tc symbol] (-0.58,-0.27) rectangle (0.58,0.27);
+    \node[tc label,below] at (-0.58,-0.27) {85};
+    \node[tc label,below] at (0.58,-0.27) {86};
+  \end{tikzpicture}%
+}
