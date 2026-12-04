@@ -29,7 +29,8 @@
 \newcommand{\ChassisSym}{\SymPic{\draw (0,0.48)--(0,0);\draw (-0.38,0)--(0.38,0);\draw (-0.24,0)--(-0.39,-0.25);\draw (0,0)--(-0.15,-0.25);\draw (0.24,0)--(0.09,-0.25);}}
 \newcommand{\CommonSym}{\SymPic{\draw (0,0.45)--(0,0)--(-0.28,-0.34)--(0.28,-0.34)--cycle;}}
 \newcommand{\CellSym}{\SymPic{\draw (-0.72,0)--(-0.16,0) (0.16,0)--(0.72,0);\draw (-0.16,-0.34)--(-0.16,0.34);\draw (0.16,-0.20)--(0.16,0.20);\node[font=\tiny] at (-0.16,0.50) {$+$};\node[font=\tiny] at (0.16,0.42) {$-$};}}
-\newcommand{\DCSupplySym}{\SymPic{\draw (-0.72,0)--(-0.36,0) (0.36,0)--(0.72,0);\draw (0,0) circle (0.36);\node[font=\sffamily\bfseries\tiny] at (0,0) {DC};}}
+\newcommand{\DCVoltageSourceSym}{\SymPic{\draw (-0.72,0)--(-0.36,0) (0.36,0)--(0.72,0);\draw (0,0) circle (0.36);\node[font=\sffamily\bfseries\scriptsize] at (0,0.15) {$+$};\node[font=\sffamily\bfseries\scriptsize] at (0,-0.16) {$-$};}}
+\newcommand{\CurrentSourceSym}{\SymPic{\draw (-0.72,0)--(-0.36,0) (0.36,0)--(0.72,0);\draw (0,0) circle (0.36);\draw[->] (-0.20,0)--(0.20,0);}}
 
 \newcommand{\CourseVariableR}{\SymPic{\draw (-0.78,0)--(-0.55,0)--(-0.40,0.20)--(-0.24,-0.20)--(-0.08,0.20)--(0.08,-0.20)--(0.24,0.20)--(0.40,-0.20)--(0.55,0)--(0.78,0);\draw[->] (-0.35,0.53)--(0.20,0.08);}}
 \newcommand{\IECVariableR}{\SymPic{\draw (-0.78,0)--(-0.48,0) (0.48,0)--(0.78,0);\draw (-0.48,-0.22) rectangle (0.48,0.22);\draw[->] (-0.35,0.53)--(0.20,0.08);}}
@@ -90,7 +91,8 @@ Circuit common / reference & \CommonSym & \CommonSym & \CommonSym & Chosen 0 V r
 \SymbolTableHeader
 Single cell & \CellSym & \CellSym & \CellSym & One electrochemical cell. The longer plate is positive.\\
 Battery & \TCBattery & \TCBattery & \begin{tabular}{c}\TCBattery\\[-2pt]{\tiny B+ / 30 and chassis return}\end{tabular} & Two or more cells, or a vehicle battery. Verify polarity and rated voltage.\\
-DC supply & \DCSupplySym & \DCSupplySym & \DCSupplySym & A regulated or bench DC source. Label the voltage and current limit.\\
+DC voltage source & \DCVoltageSourceSym & \DCVoltageSourceSym & \begin{tabular}{c}\TCBattery\\[-2pt]{\tiny battery or B+ supply}\end{tabular} & The $+$ and $-$ set the voltage polarity. A bench supply normally acts as a voltage source until its current limit is reached.\\
+Ideal current source & \CurrentSourceSym & \CurrentSourceSym & \begin{tabular}{c}\CurrentSourceSym\\[-2pt]{\tiny uncommon in service diagrams}\end{tabular} & The arrow sets the current direction. This is an engineering model; a regulated current driver may approximate it.\\
 \bottomrule
 \end{tabularx}
 
